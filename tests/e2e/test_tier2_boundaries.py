@@ -674,11 +674,14 @@ def test_f10_lab_notebook_zero_home_paths_or_emails() -> None:
 
 
 def test_f10_git_no_new_remotes_or_release_tags() -> None:
-    """Git has only `origin` remote and zero v1.2 release push tags."""
+    """Git has only `origin` remote and only clean semver release tags (`vX.Y.Z`)."""
+    remotes = run_git(["remote"])
+    assert remotes.returncode == 0
+    assert {r.strip() for r in remotes.stdout.splitlines() if r.strip()} == {"origin"}
     tags = run_git(["tag", "-l"])
     assert tags.returncode == 0
-    v12_tags = [t for t in tags.stdout.splitlines() if "1.2" in t]
-    assert not v12_tags, f"Unexpected v1.2 git tags: {v12_tags}"
+    bad_tags = [t for t in tags.stdout.splitlines() if t.strip() and not re.match(r"^v\d+\.\d+\.\d+$", t.strip())]
+    assert not bad_tags, f"Unexpected non-semver git tags: {bad_tags}"
 
 
 def test_f10_results_jsons_strictly_valid_no_nan() -> None:

@@ -1,6 +1,6 @@
 {
   "title": "Dual-Gear Wreath-DeltaNet & Recursive Block Diffusion: Breaking the Precision-Horizon-Expressivity Trilemma in Sub-Quadratic Sequence Models",
-  "description": "v1.1.0 archival release with publication-grade vector figures, theoretical proofs, and reproducible PyTorch/MPS benchmarks: 100.0% zero-shot BF16 extrapolation (L=48 -> 32,768, 682x), 100.0% 8-bit FP8 S_5 & Prime-Power CRT Universal 60-Tick Clock tracking (Z_4 x Z_3 x Z_5 across all 8 moduli mod 2..60 with zero mid-sequence resets at L=16,384 vs. 0.0% BF16 / 7.8% FP8 unsnapped collapse), 6.3x Apple Silicon MPS chunk-scan speedup, and a 3:1 Hybrid real Python stdlib perplexity validation (+0.001 chunk-snap PPL delta).",
+  "description": "v1.2.0 archival release with multi-seed greedy autoregressive hybrid LM breakthroughs (exp10-12), modular wreath_v12 library, 5 publication-grade vector figures, 171 automated safety/privacy/adversarial/E2E tests, and beginner PyTorch study guides: 5-seed zero-shot extrapolation to 128-op via Maximal-Torus SO(2)^4 clocks + unsigned O(3) ∩ R>=0 = S_3 Swap-Boxes (87.00% FP32, 97.75% BF16, 99.75% BF16-QAT software FP8 E4M3 vs. 1.75% matched DeltaNet and <=1.75% same-checkpoint tracker disabled), plus unified 9-variant x 5-seed BPE/SuperBPE + strictly unseen Python stdlib modeling (7.868 unseen byte-normalized PPL with 80.75% 64-op exact match under operator-atomic SuperBPE vs. 4.75-5.25% under raw byte / standard BPE).",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -16,6 +16,7 @@
     "finite-precision drift",
     "FP8",
     "BF16",
+    "SuperBPE",
     "block diffusion",
     "sub-quadratic sequence models"
   ]

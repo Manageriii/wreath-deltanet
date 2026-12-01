@@ -196,7 +196,8 @@ def test_gitignore_and_local_only_git_state() -> None:
     )
 
     tag_list = [ln.strip() for ln in tags.stdout.splitlines() if ln.strip()]
-    assert not any("v1.2" in t.lower() for t in tag_list), f"Unexpected v1.2 tag: {tag_list}"
+    allowed_tag_re = re.compile(r"^v\d+\.\d+\.\d+$")
+    assert all(allowed_tag_re.match(t) for t in tag_list), f"Unexpected git tags: {tag_list}"
 
 
 def test_experiment_jsons_strict_aggregation_and_honest_reporting() -> None:
