@@ -2,7 +2,7 @@
 
 **Breaking the Precision–Horizon–Expressivity Trilemma in Sub-Quadratic ($`O(N)`$) Sequence Models**
 
-[![DOI (v1.1.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.24564919.svg)](https://doi.org/10.5281/zenodo.24564919)
+[![DOI (v1.2.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.24720722.svg)](https://doi.org/10.5281/zenodo.24720722)
 [![Concept DOI (All Versions)](https://zenodo.org/badge/DOI/10.5281/zenodo.24532886.svg)](https://doi.org/10.5281/zenodo.24532886)
 [![Tests: 171/171 Passing](https://img.shields.io/badge/Tests-171%2F171%20Passing-brightgreen.svg)](#reproducing-the-benchmarks-tests--figures)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -161,17 +161,17 @@ python3 generate_figures.py
 
 ## Citation
 
-If you build upon Dual-Gear Wreath-DeltaNet or the Three-Regime Horizon Scaling Law, please cite the archived Zenodo v1.1.0 record ([10.5281/zenodo.24564919](https://doi.org/10.5281/zenodo.24564919); all-versions Concept DOI: [10.5281/zenodo.24532886](https://doi.org/10.5281/zenodo.24532886)) and **[PAPER_DRAFT.md](PAPER_DRAFT.md)**:
+If you build upon Dual-Gear Wreath-DeltaNet or the Three-Regime Horizon Scaling Law, please cite the archived Zenodo v1.2.0 record ([10.5281/zenodo.24720722](https://doi.org/10.5281/zenodo.24720722); all-versions Concept DOI: [10.5281/zenodo.24532886](https://doi.org/10.5281/zenodo.24532886)) and **[PAPER_DRAFT.md](PAPER_DRAFT.md)**:
 
 ```bibtex
 @software{markus_2026_wreath_deltanet,
   author       = {Markus (Manageriii)},
   title        = {Dual-Gear Wreath-DeltaNet \& Recursive Block Diffusion: Breaking the Precision-Horizon-Expressivity Trilemma in Sub-Quadratic Sequence Models},
-  month        = nov,
+  month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.1.0},
-  doi          = {10.5281/zenodo.24564919},
-  url          = {https://doi.org/10.5281/zenodo.24564919}
+  version      = {v1.2.0},
+  doi          = {10.5281/zenodo.24720722},
+  url          = {https://doi.org/10.5281/zenodo.24720722}
 }
 ```

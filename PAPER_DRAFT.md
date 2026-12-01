@@ -1,7 +1,7 @@
 # Breaking the Precision–Horizon–Expressivity Trilemma in Sub-Quadratic Sequence Models via Dual-Gear Wreath-DeltaNet and Recursive Block Diffusion
 
 **Draft Manuscript — Version 1.2 (December 2026)**  
-*Code, Figures & Reproducible Experiments:* https://github.com/Manageriii/wreath-deltanet · Archived v1.1.0 DOI: [10.5281/zenodo.24564919](https://doi.org/10.5281/zenodo.24564919) · Concept DOI: [10.5281/zenodo.24532886](https://doi.org/10.5281/zenodo.24532886)
+*Code, Figures & Reproducible Experiments:* https://github.com/Manageriii/wreath-deltanet · DOI (v1.2.0): [10.5281/zenodo.24720722](https://doi.org/10.5281/zenodo.24720722) · Concept DOI: [10.5281/zenodo.24532886](https://doi.org/10.5281/zenodo.24532886)
 
 ---
 
