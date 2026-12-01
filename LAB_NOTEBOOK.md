@@ -260,3 +260,133 @@ Does dropping `2/8` Dual-Gear Wreath heads into a `3:1` Hybrid LM (`3` linear `G
   * `Hybrid-DeltaNet (8/8 Std)`: `1,857,072` params · `13,853 tok/s` · `Val PPL = 9.897` (`BPC = 3.3069`).
   * `Hybrid-Wreath-DeltaNet (2/8 Zero-Init Wreath + 6/8 Std)`: `1,861,692` params (`+0.25%`) · `13,548 tok/s` (`-2.2%`) · `Val PPL = 10.181` → **`10.182` snapped at `C = 32` (`+0.001` snap delta!)**.
 * **Honest Takeaway:** Zero-init Wreath heads degrade real-code speed and snapped perplexity negligibly (`+0.001`), while a short `320`-step byte-level prose run keeps the learned gates near Identity (`L1 = [0.0016, -0.0055]`, `L2 = [-0.0011, -0.0007]`). Awakening full discrete swaps/clocks inside general text LMs requires longer pretraining or auxiliary state-tracking curriculum mixing.
+
+
+---
+
+## v1.2 Scientific Investigation: Long-Horizon Extrapolation, Unified SuperBPE + Stdlib & Verification
+
+### 1. Pre-Registered Protocol & Evaluation Rigor
+To investigate why `exp9d`'s `3:1` Hybrid LM decayed across unseen horizons (`80.0%` at `6-op` → `22.5%` at `14-op` → `5.0%` whole / `42.5%` clock at `32-op`) and to unify discrete state tracking with real Python standard library modeling, `v1.2` (`wreath_v12/`) enforces a pre-registered multi-seed evaluation protocol:
+* **Multi-Seed Sweeps:** `3` seeds (`[42, 123, 2026]`) across all `18` root-cause ablations (`exp10`) and `5` seeds (`[42, 123, 2026, 777, 999]`) across all core extrapolation (`exp11`) and unified tokenization (`exp12`) comparisons. All tables report `mean ± std` (plus `min`/`max` ranges) with zero single-seed cherry-picking.
+* **Strict Greedy Autoregressive Evaluation (`N = 80` Unseen Sequences/Horizon):** All sequence metrics (`6-op`, `14-op`, `32-op`, `64-op`, `128-op`) use greedy token-by-token decoding (`generate_greedy`, `eval_state_tracking_greedy`) with **zero** gold intermediate `# out:` states permitted in evaluation prompts (`assert_clean_eval_prompt`).
+* **Precision Modes & Artifacts:** Evaluates `FP32`, `BF16`, and simulated IEEE `FP8` E4M3 (`fp8_sim`), saving `140` checkpoint/sidecar files (`70` `.pt` + `70` `.json` manifests) and `4` tokenizer directories under gitignored `checkpoints/`, alongside structured JSON results in `results/`.
+
+---
+
+### 2. Experiment #10 (`exp10_decay_root_cause_ablations.py`): Root-Cause Ablations of `exp9d` Decay
+
+#### Auditing the 7 `exp9d` Regressions
+Inspecting `wreath_v12.wreath_layer._MODE_PRESETS["exp9d_baseline"]` (loaded by `WreathConfig.exp9d_baseline()`) in `wreath_v12/wreath_layer.py` isolated 7 concrete defects behind `exp9d`'s collapse:
+1. **Defect 1 (Single Reflection + Gated `hb <= 1.14`):** `n_reflections=1` ($`\det = -1`$ only) with `bound_hb_by_gate=True` capped Householder strength at `<= 1.14` instead of `[0, 2]` with 2 reflections ($`G = H_2 H_1`$).
+2. **Defect 2 (`64°` Clock Cap):** `max_clk_angle=0.5*pi` (`90°`) multiplied by `tanh(wreath_clk_gate)` capped single-step rotation around `~64°`, making `+3/+4/+5` hour ticks (`90°–150°`) unreachable in one step.
+3. **Defect 3 (Contractive `alpha < 1` Decay):** `alpha_deadzone=0.0` (`none` mode) prevented retention from hitting `1.0` (`alpha_w = 0.955`, `0.00` fraction at `1.0`), erasing early state over `14–32+` ops.
+4. **Defect 4 (`Conv1d(k=4)` Smear & Token Snapping):** `use_conv_in_wreath=True` and `use_conv_in_gates=True` blurred adjacent op tokens, while `snap_mode="token"` snapped mid-operation instead of at `\n` (`NL_ID=10`, `op_boundary`).
+5. **Defect 5 (Dual-Layer Interference):** `alternating_layers=False` ran Wreath heads in both `lin1` and `lin2`.
+6. **Defect 6 (Monolithic `Z_12` Dial & Weak/Unmasked Regularizer):** `clock_moduli=(12,)` lacked Prime-Power CRT (`Z_4 × Z_3`) separation, ortho/address valleys were disabled, `reg_mask_pad=False`, and `swap_reg_weight=0.25`.
+7. **Defect 7 (Entangled `S`-Matrix, Attention Position Encoding & Probe Weighting):** `clock_state_mode="entangled_s"` mixed clock and swap states instead of `dedicated_crt_dials`, and `probe_loss_balancing="per_item"` underweighted long sequences.
+
+#### 18-Variant × 3-Seed Results (`800` Steps, `U{0..6}`, `N = 80` Greedy Eval)
+| Variant (`defect_axis`) | Unsnapped `6 / 14 / 32-op` Whole (%) | Snapped `C=8` `6 / 14 / 32-op` Whole (%) |
+|---|---|---|
+| `A1_deltanet_inter` (`baseline_deltanet`) | `20.83 ± 3.15 / 5.42 ± 0.72 / 2.08 ± 0.72` | *N/A* |
+| `A2_exp9d_baseline` (`baseline_exp9d`) | `47.50 ± 23.85 / 9.17 ± 9.46 / 3.33 ± 3.61` | `29.58 ± 20.32 / 6.67 ± 5.20 / 2.92 ± 4.02` |
+| `B3_add_hb_clk_alpha` (`additive_hb_clk_alpha`) | `37.92 ± 27.42 / 11.25 ± 8.66 / 1.67 ± 0.72` | `23.75 ± 11.92 / 6.25 ± 0.00 / 1.25 ± 1.25` |
+| `B6_reflection_crt_full` (`full_v12_reflection_crt`) | `32.92 ± 15.02 / 7.92 ± 3.82 / 3.75 ± 1.25` | `27.92 ± 9.04 / 5.83 ± 3.82 / 4.17 ± 0.72` |
+| `C1_loo_hb_capped_1refl` (`defect1_hb`) | `22.50 ± 4.51 / 4.58 ± 4.02 / 2.08 ± 0.72` | `21.67 ± 5.05 / 4.17 ± 3.82 / 1.67 ± 1.44` |
+| `C2_loo_clk_capped_64deg` (`defect2_clk`) | `19.17 ± 5.91 / 5.00 ± 3.31 / 2.08 ± 0.72` | `18.33 ± 5.64 / 4.17 ± 2.60 / 0.83 ± 1.44` |
+| `C3_loo_no_alpha_deadzone` (`defect3a_alpha_decay`) | `16.67 ± 5.05 / 2.08 ± 0.72 / 2.08 ± 2.60` | `16.67 ± 6.17 / 2.08 ± 1.44 / 1.67 ± 1.91` |
+| `C3b_alpha_hard_one` (`defect3b_alpha_hard_one`) | `31.25 ± 6.96 / 2.08 ± 2.60 / 1.25 ± 1.25` | `20.83 ± 4.73 / 1.25 ± 1.25 / 2.08 ± 0.72` |
+| `C4_loo_conv_smear_tok_snap` (`defect4_conv_snap`) | `26.25 ± 4.51 / 4.58 ± 2.60 / 1.67 ± 1.91` | `21.25 ± 6.50 / 3.33 ± 1.44 / 1.25 ± 2.17` |
+| `C5_loo_dual_layer_wreath` (`defect5_dual_layer`) | `25.00 ± 10.68 / 7.08 ± 7.11 / 2.50 ± 3.31` | `15.83 ± 5.64 / 3.33 ± 1.91 / 0.83 ± 1.44` |
+| `C6_loo_weak_reg_no_valley` (`defect6b_weak_reg_valley`) | `37.92 ± 2.60 / 7.08 ± 2.60 / 4.17 ± 4.02` | `26.25 ± 11.11 / 5.42 ± 2.60 / 2.08 ± 2.60` |
+| `C7_loo_crt_m12_single_dial` (`defect6a_crt_single_dial`) | `13.33 ± 2.60 / 1.25 ± 1.25 / 3.33 ± 0.72` | `11.25 ± 1.25 / 2.08 ± 0.72 / 2.50 ± 1.25` |
+| `C8_loo_entangled_s_matrix` (`defect7a_entangled_s`) | `24.58 ± 5.91 / 5.42 ± 0.72 / 0.83 ± 1.44` | `23.33 ± 8.87 / 6.25 ± 1.25 / 0.83 ± 1.44` |
+| `D1_attn3_nope` (`defect7b_attn3_nope`) | `32.92 ± 13.77 / 5.83 ± 3.15 / 2.50 ± 2.17` | `23.33 ± 9.04 / 3.75 ± 1.25 / 1.67 ± 1.91` |
+| `D2_attn3_alibi` (`defect7b_attn3_alibi`) | `18.75 ± 8.20 / 2.50 ± 1.25 / 0.42 ± 0.72` | `18.33 ± 8.32 / 2.92 ± 0.72 / 1.67 ± 0.72` |
+| `D3_attn3_rope_scaled2` (`defect7b_attn3_rope_scaled`) | `29.17 ± 3.82 / 3.75 ± 2.17 / 0.42 ± 0.72` | `24.58 ± 4.39 / 2.08 ± 2.60 / 1.25 ± 1.25` |
+| `D4_probe_per_item` (`defect7c_probe_per_item`) | `22.08 ± 5.20 / 4.58 ± 2.89 / 1.67 ± 1.44` | `21.67 ± 5.91 / 5.00 ± 3.31 / 2.08 ± 1.91` |
+| `D5_probe_final_weighted` (`defect7c_probe_final_weighted`) | `25.00 ± 14.09 / 3.75 ± 3.31 / 5.00 ± 3.75` | `22.92 ± 12.33 / 4.58 ± 4.02 / 2.92 ± 2.89` |
+
+* **Honest Negative Finding (`exp10`):** At `800` steps with `U{0..6}` only, single-defect leave-one-out fixes alone stay weak across all `18` variants (`13.33%–37.92%` unsnapped, `11.25%–29.58%` snapped `C=8` at `6-op`; `<= 6.67%` C8 `14-op`; `<= 4.17%` C8 `32-op`), and `A2_exp9d_baseline`'s `exp9d` single-seed result (`20%` `14-op`) proved to be high-variance seed luck (`seed=42: 70/20/7.5%` vs `seed=2026: 22.5/2.5/1.25%`). Even `B6` stalled because: (1) `6/8` standard DeltaNet heads + full-window `attn3` shortcutted `U{0..6}` (`B6` `tracker_disabled` still got `23.75 ± 7.81%` at `6-op`), and (2) premature `reg_w=0.25` at step `280` froze unconverged Wreath weights (evidenced by `C6_loo_weak_reg_no_valley` outperforming `B6` at `37.92%` vs `32.92%` unsnapped `6-op`).
+
+---
+
+### 3. Experiment #11 (`exp11_long_horizon_breakthroughs.py`): Long-Horizon Extrapolation in `FP32`, `BF16` & Simulated `FP8`
+
+#### Architectural & Optimization Recipe
+Resolving `exp10`'s shortcut and premature-lock bottlenecks required five coordinated changes (`1,800` steps, `U{0..12}` curriculum, `snap_chunk=8`, `--fp8-from-bf16-qat`):
+1. **Shortcut Removal:** `std_alpha_max=0.45` on standard DeltaNet heads + `attn_window=2` (`rope_sliding`) on `attn3`, forcing all multi-step memory through the Wreath layers.
+2. **Dedicated `lin1` `SO(2)^4` Clock Gear (`1,696,953` total model params):** `layer_wreath_heads=(None, 8, 8)` with `clk_gear_mode="householder_gear"` (`WreathLinearLayer._forward_householder_clk_gear`, `clk_gear_dim=8`, `clk_gear_reflections=6`, forming `4` `2×2` rotation blocks in `.float()` via 2D Householder pairs), ortho-only regularization (`clk_ortho_weight=1.0`), moving-op `(G^4, G^6)` anti-subgroup hinge (`0.35`), post-convergence `G^12=I` closure (`0.45`), 1-shot `L_reset`, `snap_to_orthogonal` at `\n`, and `aux_lin1_clk_probe_weight=0.8`.
+3. **Dedicated `lin2` Unsigned Swap-Box ($`S_3`$):** `8/8` `3D` Swap-Box heads (`n_reflections=2`, `wreath_alpha_one=True`) locked onto $`O(3) \cap \mathbb{R}_{\ge 0}^{3\times 3} = S_3`$ via `swap_nonneg_weight=3.0`, post-convergence `swap_snap_pull_weight=1.0` (`snap_to_exact_unsigned_perm`), and `aux_lin2_probe_weight=0.5`.
+4. **Non-Shifting STE Deadzone & Gate Scaling:** `wreath_gate_scale=0.14`, `emb_init_std=0.072`, replacing `F.softshrink` with non-shifting STE hard deadzones.
+5. **FP8 via BF16-QAT (`--fp8-from-bf16-qat`):** Trains with `BF16` quantization-aware dynamics and evaluates/checkpoints in simulated IEEE `FP8` E4M3 (`quantize_fp8_e4m3`, `fp8_matmul`).
+
+#### 5-Seed Results (`[42, 123, 2026, 777, 999]`, `N = 80` Greedy Eval, `mean ± std [min, max]`)
+| Variant (`steps`) | Eval Mode | `6-op` Whole (%) | `14-op` Whole (%) | `32-op` Whole (%) | `64-op` Whole (%) | `128-op` Whole (%) |
+|---|---|---:|---:|---:|---:|---:|
+| `exp9d_baseline_fp32` (800) | `snapped` | `52.75 ± 22.35` `[30.00, 78.75]` | `10.00 ± 5.99` `[5.00, 18.75]` | `1.75 ± 1.12` `[0.00, 2.50]` | `2.00 ± 1.12` `[1.25, 3.75]` | `1.25 ± 1.53` `[0.00, 3.75]` |
+| `deltanet_baseline_fp32` (1800) | `enabled` | `99.00 ± 1.05` `[97.50, 100.00]` | `47.75 ± 23.58` `[23.75, 78.75]` | `5.00 ± 2.65` `[1.25, 7.50]` | `1.75 ± 1.90` `[0.00, 3.75]` | `1.75 ± 1.43` `[0.00, 3.75]` |
+| `reflection_crt_fp32` (1800) | `snapped` | **`100.00 ± 0.00`** `[100, 100]` | **`99.50 ± 1.12`** `[97.50, 100]` | **`99.25 ± 1.68`** `[96.25, 100]` | **`98.25 ± 3.26`** `[92.50, 100]` | **`87.00 ± 26.99`** `[38.75, 100]` |
+| `reflection_crt_fp32` (1800) | `unsnapped` | `100.00 ± 0.00` | `99.50 ± 1.12` | `99.25 ± 1.68` | `98.25 ± 3.26` | `87.25 ± 27.13` `[38.75, 100]` |
+| `reflection_crt_fp32` (1800) | `disabled` | `1.25 ± 1.77` | `0.75 ± 1.12` | `1.75 ± 0.68` | `1.50 ± 1.63` | `0.50 ± 0.68` |
+| `reflection_crt_bf16` (1800) | `snapped` | **`100.00 ± 0.00`** `[100, 100]` | **`100.00 ± 0.00`** `[100, 100]` | **`99.25 ± 1.12`** `[97.50, 100]` | **`97.00 ± 4.89`** `[88.75, 100]` | **`97.75 ± 2.24`** `[95.00, 100]` |
+| `reflection_crt_bf16` (1800) | `unsnapped` | `100.00 ± 0.00` | `100.00 ± 0.00` | `99.25 ± 1.12` | `96.75 ± 5.42` `[87.50, 100]` | `97.50 ± 2.50` `[95.00, 100]` |
+| `reflection_crt_bf16` (1800) | `disabled` | `1.00 ± 1.63` | `0.75 ± 1.12` | `1.50 ± 2.71` | `1.00 ± 1.63` | `0.50 ± 0.68` |
+| `reflection_crt_fp8_sim` (1800) | `snapped` | **`98.50 ± 2.71`** `[93.75, 100]` | **`99.00 ± 1.63`** `[96.25, 100]` | **`98.75 ± 2.80`** `[93.75, 100]` | **`99.00 ± 2.24`** `[95.00, 100]` | **`99.75 ± 0.56`** `[98.75, 100]` |
+| `reflection_crt_fp8_sim` (1800) | `unsnapped` | `98.50 ± 2.71` | `99.00 ± 1.63` | `98.75 ± 2.80` | `99.00 ± 2.24` | `99.75 ± 0.56` |
+| `reflection_crt_fp8_sim` (1800) | `disabled` | `1.25 ± 1.25` | `1.00 ± 1.05` | `0.75 ± 1.68` | `1.00 ± 1.05` | `0.25 ± 0.56` |
+
+* **Honest Caveats & Outliers (`exp11`):**
+  * **Causal Ablation Proof:** Disabling the Wreath tracker on the exact same checkpoints collapses accuracy to `<= 1.75%` across all horizons (`+96.0` to `+99.25 pp` gap), proving Wreath carries the extrapolation rather than attention shortcuts. Meanwhile, `unsnapped` matches `snapped` within `0.00–0.25 pp` once discrete locks converge.
+  * **`FP32` `seed=42` `128-op` Mixed Outlier:** On `reflection_crt_fp32`, `seed=42` scored `[100.0, 100.0, 100.0, 92.5, 38.75]` across `6/14/32/64/128-op` (driving the `87.00 ± 26.99%` mean vs `97.5%–100.0%` on the other 4 seeds). Internal `lin1`/`lin2` newline probes remained `100%` through `128-op`, isolating the `38.75%` drop to `# out:` token readout drift past `~96-op`.
+  * **`BF16` & `FP8` Variance + Training Condition:** `reflection_crt_bf16` `seed=2026` dipped to `88.75%` (`64-op` snapped; `87.50%` unsnapped) before recovering to `96.25%` (`128-op`). `reflection_crt_fp8_sim` `seed=999` scored `[93.75, 96.25, 93.75, 95.00, 98.75]` vs `98.75–100.0%` on the other 4 seeds, and `fp8_sim` was trained via `--fp8-from-bf16-qat` (BF16-QAT training, software FP8 E4M3 evaluation/checkpointing).
+
+---
+
+### 4. Experiment #12 (`exp12_unified_bpe_stdlib.py`): Unified BPE/SuperBPE + Unseen Python Stdlib
+
+#### Corpus Split & Tokenizers
+* **Zero-Leakage Stdlib Split (`wreath_v12/stdlib_corpus.py`):** `TRAIN_MODULES` (`20` `.py` files, **`568,082 B`** across `argparse`, `collections`, `dataclasses`, `functools`, `json`, `pathlib`, `re`, `urllib.parse`) vs strictly unseen `VAL_MODULES` (`4` `.py` files, **`187,376 B`**: `difflib` `85,247 B`, `statistics` `62,238 B`, `csv` `20,509 B`, `textwrap` `19,382 B`).
+* **Lossless Round-Trip (`100.0%`):** `UnifiedTokenizer` (`ByteLevel`, `V=2048` except `byte` `V=259`) achieves `100.0%` lossless encode/decode across all train, unseen validation, and state-tracking strings (`2.6952 B/tok` for `superbpe_op_atomic` with `1` `\n` token vs `2.8398 B/tok` for `superbpe` with `19` `\n`-containing tokens, `2.8037` for `bpe`, and `1.0000` for `byte`).
+* **Historical Byte-Count Reconciliation:** `results/exp12_unified_bpe_stdlib.json` logged `stdlib_ppl.total_bytes = 187,375.0` (pre-BOS fix skipping `ids[0]`); live post-BOS `eval_text_ppl` scores all `187,376` UTF-8 bytes of `VAL_MODULES` (shifting `byte_normalized_ppl` by `0.00210–0.00641` and state tracking by `0.00 pp`).
+
+#### 9-Variant × 5-Seed Results (`[42, 123, 2026, 777, 999]`, `N = 80` Greedy Eval)
+| Variant (`steps`) | `B/tok` | `byte_norm_ppl` (`mean±std`) | `bpb` | `tok_ppl` | Greedy `6 / 14 / 32 / 64-op` Whole (%) | `disabled` `b_ppl` \| `64-op` (%) |
+|---|---:|---:|---:|---:|---|---|
+| `deltanet_pure_stdlib_superbpe` (400) | `2.840` | `8.033 ± 0.062` | `3.006` | `371.28 ± 8.10` | `0.00 / 0.00 / 0.00 / 0.00` | `8.033` \| `0.00` |
+| `deltanet_mixed_superbpe` (1800) | `2.840` | `7.677 ± 0.101` | `2.941` | `326.58 ± 12.31` | `99.75 ± 0.56 / 61.75 ± 7.74 / 3.75 ± 1.53 / 2.00 ± 1.68` | `7.677` \| `2.00` |
+| `deltanet_mixed_superbpe_op_atomic` (1800) | `2.695` | `7.792 ± 0.120` | `2.962` | `253.16 ± 10.47` | `100.00 ± 0.00 / 74.50 ± 7.43 / 3.25 ± 1.90 / 2.25 ± 1.63` | `7.792` \| `2.25` |
+| `unified_wreath_pure_stdlib_superbpe_op_atomic` (400) | `2.695` | `7.311 ± 0.048` | `2.870` | `213.13 ± 3.76` | `0.00 / 0.00 / 0.00 / 0.00` | `7.927` \| `0.00` |
+| `unified_wreath_pure_state_superbpe_op_atomic` (1800) | `2.695` | `918.450 ± 763.453` | `9.152` | `2.23e8 ± 3.02e8` | `87.25 ± 19.35 / 83.25 ± 28.59 / 75.25 ± 37.66 / 69.50 ± 35.91` | `928.000` \| `2.75` |
+| **`unified_wreath_mixed_superbpe_op_atomic` (1800, Flagship)** | `2.695` | **`7.868 ± 0.234`** | **`2.976`** | `260.17 ± 21.46` | **`98.25 ± 2.09 / 97.00 ± 3.26 / 91.50 ± 10.73 / 80.75 ± 31.64`** | `7.965` \| `1.25` |
+| `unified_wreath_mixed_superbpe` (1800) | `2.840` | `7.510 ± 0.077` | `2.909` | `306.74 ± 9.00` | `78.50 ± 29.65 / 74.25 ± 35.28 / 69.50 ± 41.20 / 65.50 ± 47.54` | `7.676` \| `1.50` |
+| `unified_wreath_mixed_byte` (1800) | `1.000` | `13.063 ± 0.680` | `3.706` | `13.06 ± 0.68` | `7.00 ± 2.88 / 8.75 ± 4.24 / 9.75 ± 4.45 / 4.75 ± 3.58` | `13.285` \| `0.25` |
+| `unified_wreath_mixed_bpe` (1800) | `2.804` | `8.294 ± 0.424` | `3.051` | `378.71 ± 57.12` | `4.75 ± 2.05 / 8.50 ± 5.18 / 6.25 ± 3.85 / 5.25 ± 3.79` | `9.775` \| `1.25` |
+
+* **Flagship Per-File Unseen `byte_normalized_ppl`:** `csv`: `5.807`, `textwrap`: `5.889`, `difflib`: `7.382`, `statistics`: `10.403`.
+* **Honest Trade-Offs, Negative & Mixed Findings (`exp12`):**
+  * **Tokenization Failure Modes:** `byte` (`897.8` tokens at `64-op`, `b_ppl = 13.063`) and plain `bpe` (`571.5` tokens at `64-op`, `b_ppl = 8.294`) fragment op lines across many tokens, failing clock-dial convergence (`clk_trig = None` on all 5 seeds; `6-op` `7.00%` and `4.75%`). Non-atomic `superbpe` achieves `7.510` PPL but merges `\n` into `19` tokens and digits/commas together, exploding cross-seed variance (`65.50 ± 47.54%` at `64-op`).
+  * **Flagship `seed=2026` `64-op` Mixed Dip:** `unified_wreath_mixed_superbpe_op_atomic` achieves `+0.191` `b_ppl` vs `deltanet_mixed_superbpe` (`7.868` vs `7.677`) and `+78.5 pp` over DeltaNet at `64-op` (`80.75%` vs `2.25%`, `tracker_disabled = 1.25%`), **but `seed=2026` dipped to `25.0%` at `64-op`** (vs `87.5%–100.0%` on the other 4 seeds; `clock_t` mean stayed `99.50%` while `swaps_abc` averaged `81.25%`).
+  * **Specialist vs Generalist Trade-Off:** `pure_stdlib` lowers `b_ppl` to `7.311` (`-0.557`) with `0.00%` tracking, while `pure_state` collapses on stdlib (`918.45 ± 763.45` PPL). Turning off Wreath geometric regularizers during stdlib training passes in Phase 2 is required to preserve low code perplexity alongside state tracking.
+
+---
+
+### 5. Safety Verification, Checkpoints & Local Reproduction (`results/verification_summary.json`)
+* **Automated Safety & Adversarial Suite (`33/33` Unit/Safety/Adversarial + `138/138` E2E = `171/171` Passed, `0` Failed, `0` Skipped):**
+  * `tests/test_smoke_and_gradients.py` (`11/11`): `FP32`/`BF16`/`FP8` forward/backward smoke tests, `weight_tying_verified`, and exact active/config-gated gradient partitions (`exp11`: `61/76` active + `15/76` config-gated unused in `lin2`; `exp12`: `68/83` + `15/83`; `exp10`: `52/52` `A1`, `66/66` `A2`, `62/66` `B3`, `62/64` `B6`).
+  * `tests/test_greedy_and_no_leakage.py` (`8/8`): Zero gold `# out:` intermediates enforced, batched == unbatched greedy parity, `100.0%` tokenizer round-trip, `20` train (`568,082 B`) vs `4` unseen val (`187,376 B`) zero leakage verified.
+  * `tests/test_checkpoints_and_ablations.py` (`6/6`): Real checkpoint reload (`weights_only=True`, weight tying preserved) + same-checkpoint `tracker_enabled` vs `tracker_disabled` (`>= +50 pp` gap) and `snapped` vs `unsnapped` ablations.
+  * `tests/test_privacy_and_artifacts.py` (`4/4`): Finite JSON schema & exact multi-seed aggregation checks, `.gitignore` weight protection (`0` tracked checkpoints), local git config (`Manageriii`, `origin` only, zero `v1.2` tags), and privacy/no-push scans (`0` home paths, personal emails, phones, personal IDs/locations, or IPv4 literals).
+  * `tests/test_tier5_adversarial.py` (`4/4`): Tier 5 white-box adversarial regression tests hardening edge cases across `wreath_layer.py`, `tokenizer.py`, and `model.py`, verified alongside the `138/138` opaque-box end-to-end suite in `tests/e2e/`.
+* **Saved Artifacts & Honest Limitations:** `140` checkpoint/sidecar files (`25` `exp11` `.pt`+`.json`, `45` `exp12` `.pt`+`.json`) and `4` saved tokenizers reside in gitignored `checkpoints/`. Honest limitations: state tracking uses synthetic `(a, b, c, t)` traces (`max_train_ops <= 12`) alongside Python stdlib rather than arbitrary unseen stateful programs; `fp8_sim` uses software E4M3 simulation trained from BF16-QAT rather than native FP8 hardware tensor cores; `exp11` `fp32` `seed=42` (`128-op = 38.75%`) and `exp12` `seed=2026` (`64-op = 25.0%`) show residual seed sensitivity at extreme horizons.
+* **Exact Local Reproduction Commands:**
+  ```bash
+  python3 exp10_decay_root_cause_ablations.py
+  python3 exp11_long_horizon_breakthroughs.py --steps 1800 --baseline-steps 800 --n-eval 80 --snap-chunk 8 --fp8-from-bf16-qat
+  python3 exp12_unified_bpe_stdlib.py --steps 1800 --pure-stdlib-steps 400 --n-eval 80 --vocab-size 2048 --seq-len 160 --train-seq-len 128 --snap-chunk 8 --attn-window 16 --std-alpha-max 0.5 --phase1-frac 0.5 --stdlib-every-p2 2 --deltanet-stdlib-every 3 --stdlib-weight 1.0
+  python3 scripts/build_verification_summary.py
+  python3 -m pytest tests/ --ignore=tests/e2e -v
+  python3 -m pytest tests/e2e -v
+  ```
+

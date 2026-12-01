@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 535" width="1120" height="535" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1118" height="533" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="560.0" y="34" text-anchor="middle" font-size="18.2" font-weight="800" fill="#0f172a">Figure 5: v1.2 Unified Real Python Stdlib + State Tracking Across Tokenizers (5 Seeds, exp12)</text>
+  <text x="303.0" y="68.0" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0f172a">(A) 64-op Capability vs. Unseen Python Stdlib PPL</text>
+  <text x="303.0" y="87.0" text-anchor="middle" font-size="11" fill="#475569">Top-left is ideal: low unseen stdlib PPL &amp; high 64-op greedy exact match</text>
+  <rect x="76" y="102" width="454" height="252" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="77.0" y="103.0" width="99.1" height="108.4" fill="#ecfdf5" opacity="0.85"/>
+  <text x="86.0" y="132.0" font-size="9.8" font-weight="700" fill="#047857">Ideal Region</text>
+  <line x1="76" y1="354.0" x2="530" y2="354.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="358.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="76" y1="306.5" x2="530" y2="306.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="310.5" text-anchor="end" font-size="11" fill="#475569">20%</text>
+  <line x1="76" y1="258.9" x2="530" y2="258.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="262.9" text-anchor="end" font-size="11" fill="#475569">40%</text>
+  <line x1="76" y1="211.4" x2="530" y2="211.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="215.4" text-anchor="end" font-size="11" fill="#475569">60%</text>
+  <line x1="76" y1="163.8" x2="530" y2="163.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="167.8" text-anchor="end" font-size="11" fill="#475569">80%</text>
+  <line x1="76" y1="116.3" x2="530" y2="116.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="120.3" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <line x1="76.0" y1="102" x2="76.0" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="76.0" y="372.0" text-anchor="middle" font-size="11" fill="#334155">7</text>
+  <line x1="142.8" y1="102" x2="142.8" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="142.8" y="372.0" text-anchor="middle" font-size="11" fill="#334155">8</text>
+  <line x1="209.5" y1="102" x2="209.5" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="209.5" y="372.0" text-anchor="middle" font-size="11" fill="#334155">9</text>
+  <line x1="276.3" y1="102" x2="276.3" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="276.3" y="372.0" text-anchor="middle" font-size="11" fill="#334155">10</text>
+  <line x1="343.1" y1="102" x2="343.1" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="343.1" y="372.0" text-anchor="middle" font-size="11" fill="#334155">11</text>
+  <line x1="409.8" y1="102" x2="409.8" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="409.8" y="372.0" text-anchor="middle" font-size="11" fill="#334155">12</text>
+  <line x1="476.6" y1="102" x2="476.6" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="476.6" y="372.0" text-anchor="middle" font-size="11" fill="#334155">13</text>
+  <text x="30.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 30.0 228.0)">64-op Greedy Exact Match (%)</text>
+  <text x="303.0" y="393.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Unseen Python Stdlib Byte-Normalized PPL (lower is better)</text>
+  <circle cx="134.0" cy="162.0" r="7.0" fill="#059669" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="110.1" cy="198.3" r="6.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="96.8" cy="354.0" r="5.2" fill="#0891b2" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="128.9" cy="348.7" r="5.2" fill="#475569" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="121.2" cy="349.2" r="5.0" fill="#64748b" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="145.0" cy="354.0" r="4.8" fill="#94a3b8" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="162.4" cy="341.5" r="5.6" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="480.8" cy="342.7" r="5.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>
+  <line x1="142.0" y1="162.0" x2="172.0" y2="154.0" stroke="#059669" stroke-width="1.3"/>
+  <text x="176.0" y="158.0" font-size="10.8" font-weight="700" fill="#047857">Flagship SuperBPE (op_atomic): 7.87 PPL, 80.8%</text>
+  <line x1="117.1" y1="198.3" x2="168.1" y2="202.3" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="172.1" y="206.3" font-size="10.6" font-weight="700" fill="#1d4ed8">Plain SuperBPE: 7.51 PPL, 65.5% (high std)</text>
+  <line x1="477.8" y1="335.7" x2="462.8" y2="314.7" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="474.8" y="309.7" text-anchor="end" font-size="10.5" font-weight="700" fill="#b91c1c">Raw Byte: 13.06 PPL, 4.8%</text>
+  <line x1="167.4" y1="335.5" x2="200.4" y2="267.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="204.4" y="263.5" font-size="10.4" font-weight="600" fill="#334155">DeltaNet &amp; Plain BPE cluster:</text>
+  <text x="204.4" y="277.5" font-size="10.2" fill="#475569">7.31-8.29 PPL, but &lt;= 5.3% at 64-op</text>
+  <circle cx="82.0" cy="413.0" r="5" fill="#059669"/>
+  <text x="93.0" y="417.0" font-size="10.6" fill="#1e293b">Wreath SuperBPE (op_atomic)</text>
+  <circle cx="316.0" cy="413.0" r="5" fill="#2563eb"/>
+  <text x="327.0" y="417.0" font-size="10.6" fill="#1e293b">Wreath SuperBPE (plain)</text>
+  <circle cx="82.0" cy="434.0" r="5" fill="#0891b2"/>
+  <text x="93.0" y="438.0" font-size="10.6" fill="#1e293b">Wreath Pure Stdlib (7.31)</text>
+  <circle cx="316.0" cy="434.0" r="5" fill="#64748b"/>
+  <text x="327.0" y="438.0" font-size="10.6" fill="#1e293b">DeltaNet Baselines (3 arms)</text>
+  <circle cx="82.0" cy="455.0" r="5" fill="#d97706"/>
+  <text x="93.0" y="459.0" font-size="10.6" fill="#1e293b">Wreath Plain BPE (8.29)</text>
+  <circle cx="316.0" cy="455.0" r="5" fill="#dc2626"/>
+  <text x="327.0" y="459.0" font-size="10.6" fill="#1e293b">Wreath Raw Byte (13.06)</text>
+  <text x="845.0" y="68.0" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0f172a">(B) Horizon Scaling Inside Unified Models (6 -&gt; 64-op)</text>
+  <text x="845.0" y="87.0" text-anchor="middle" font-size="11" fill="#475569">Why SuperBPE space-bridging unlocks tracking without hurting code PPL</text>
+  <rect x="618" y="102" width="454" height="252" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="618" y1="354.0" x2="1072" y2="354.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="358.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="618" y1="306.5" x2="1072" y2="306.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="310.5" text-anchor="end" font-size="11" fill="#475569">20%</text>
+  <line x1="618" y1="258.9" x2="1072" y2="258.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="262.9" text-anchor="end" font-size="11" fill="#475569">40%</text>
+  <line x1="618" y1="211.4" x2="1072" y2="211.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="215.4" text-anchor="end" font-size="11" fill="#475569">60%</text>
+  <line x1="618" y1="163.8" x2="1072" y2="163.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="167.8" text-anchor="end" font-size="11" fill="#475569">80%</text>
+  <line x1="618" y1="116.3" x2="1072" y2="116.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610.0" y="120.3" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <line x1="634.0" y1="102" x2="634.0" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="634.0" y="372.0" text-anchor="middle" font-size="11" fill="#334155">6-op</text>
+  <line x1="774.7" y1="102" x2="774.7" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="774.7" y="372.0" text-anchor="middle" font-size="11" fill="#334155">14-op</text>
+  <line x1="915.3" y1="102" x2="915.3" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="915.3" y="372.0" text-anchor="middle" font-size="11" fill="#334155">32-op</text>
+  <line x1="1056.0" y1="102" x2="1056.0" y2="354" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="1056.0" y="372.0" text-anchor="middle" font-size="11" fill="#334155">64-op</text>
+  <text x="572.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 572.0 228.0)">Accuracy (%)</text>
+  <text x="845.0" y="393.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Evaluation Horizon (mixed Python stdlib + state checkpoints)</text>
+  <polyline fill="none" stroke="#059669" stroke-width="3.4" points="634.0,120.4 774.7,123.4 915.3,136.5 1056.0,162.0"/>
+  <circle cx="634.0" cy="120.4" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="123.4" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="136.5" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="162.0" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6,3" points="634.0,167.4 774.7,177.5 915.3,188.8 1056.0,198.3"/>
+  <circle cx="634.0" cy="167.4" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="177.5" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="188.8" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="198.3" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4,4" points="634.0,116.3 774.7,176.9 915.3,346.3 1056.0,348.7"/>
+  <circle cx="634.0" cy="116.3" r="3.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="176.9" r="3.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="346.3" r="3.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="348.7" r="3.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4,2" points="634.0,342.7 774.7,333.8 915.3,339.1 1056.0,341.5"/>
+  <circle cx="634.0" cy="342.7" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="333.8" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="339.1" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="341.5" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="2,3" points="634.0,337.4 774.7,333.2 915.3,330.8 1056.0,342.7"/>
+  <circle cx="634.0" cy="337.4" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="333.2" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="330.8" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="342.7" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#9333ea" stroke-width="2.3" points="634.0,352.8 774.7,351.6 915.3,352.8 1056.0,351.0"/>
+  <circle cx="634.0" cy="352.8" r="3.4" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="774.7" cy="351.6" r="3.4" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="915.3" cy="352.8" r="3.4" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1056.0" cy="351.0" r="3.4" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="618.0" y1="416.0" x2="636.0" y2="416.0" stroke="#059669" stroke-width="3"/>
+  <text x="642.0" y="420.0" font-size="10.8" fill="#1e293b">Wreath SuperBPE (op_atomic)</text>
+  <line x1="854.0" y1="416.0" x2="872.0" y2="416.0" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,3"/>
+  <text x="878.0" y="420.0" font-size="10.8" fill="#1e293b">Wreath SuperBPE (plain)</text>
+  <line x1="618.0" y1="437.0" x2="636.0" y2="437.0" stroke="#64748b" stroke-width="3" stroke-dasharray="4,4"/>
+  <text x="642.0" y="441.0" font-size="10.8" fill="#1e293b">DeltaNet SuperBPE (op_atomic)</text>
+  <line x1="854.0" y1="437.0" x2="872.0" y2="437.0" stroke="#d97706" stroke-width="3" stroke-dasharray="4,2"/>
+  <text x="878.0" y="441.0" font-size="10.8" fill="#1e293b">Wreath Plain BPE</text>
+  <line x1="618.0" y1="458.0" x2="636.0" y2="458.0" stroke="#dc2626" stroke-width="3" stroke-dasharray="2,3"/>
+  <text x="642.0" y="462.0" font-size="10.8" fill="#1e293b">Wreath Raw Byte</text>
+  <line x1="854.0" y1="458.0" x2="872.0" y2="458.0" stroke="#9333ea" stroke-width="3"/>
+  <text x="878.0" y="462.0" font-size="10.8" fill="#1e293b">Flagship Tracker Disabled</text>
+  <text x="560.0" y="517" text-anchor="middle" font-size="10.6" fill="#475569">Strictly unseen stdlib eval: difflib, statistics, csv, textwrap (187 KB, 0 leakage, 100% lossless round-trip). Pure-state control (918.5 PPL, 69.5% 64-op) omitted from Panel A x-axis.</text>
+</svg>

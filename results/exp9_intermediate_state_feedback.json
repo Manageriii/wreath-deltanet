@@ -1,0 +1,174 @@
+{
+  "device": "mps",
+  "steps": 360,
+  "train_snippets": 350,
+  "train_n_ops": 6,
+  "eval_unseen_short_n_ops": 6,
+  "eval_unseen_long_n_ops": 14,
+  "val_modules": [
+    "difflib",
+    "statistics",
+    "textwrap",
+    "csv"
+  ],
+  "runs": {
+    "DeltaNet | Final-Only": {
+      "params": 1865178,
+      "n_wreath_heads": 0,
+      "intermediate_feedback": false,
+      "train_sec": 103.6,
+      "val_bpc_stdlib": 3.6201,
+      "val_ppl_stdlib": 12.296,
+      "val_ppl_stdlib_snapped_C32": 12.296,
+      "unseen_6op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 15.0,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 0.0,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_snapped_C32": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 0.0,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "wreath_gates_learned": {}
+    },
+    "Wreath   | Final-Only": {
+      "params": 1869802,
+      "n_wreath_heads": 2,
+      "intermediate_feedback": false,
+      "train_sec": 112.4,
+      "val_bpc_stdlib": 3.4878,
+      "val_ppl_stdlib": 11.219,
+      "val_ppl_stdlib_snapped_C32": 11.218,
+      "unseen_6op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 12.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 2.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_snapped_C32": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 2.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "wreath_gates_learned": {
+        "lin1_swap_gate": [
+          0.0311,
+          0.0313
+        ],
+        "lin1_clk_gate": [
+          -0.001,
+          0.0171
+        ],
+        "lin2_swap_gate": [
+          0.031,
+          0.03
+        ],
+        "lin2_clk_gate": [
+          -0.0,
+          -0.0011
+        ]
+      }
+    },
+    "DeltaNet | +Intermediate Feedback": {
+      "params": 1865178,
+      "n_wreath_heads": 0,
+      "intermediate_feedback": true,
+      "train_sec": 112.5,
+      "val_bpc_stdlib": 3.6664,
+      "val_ppl_stdlib": 12.697,
+      "val_ppl_stdlib_snapped_C32": 12.697,
+      "unseen_6op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 20.0,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 2.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_snapped_C32": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 2.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "wreath_gates_learned": {}
+    },
+    "Wreath   | +Intermediate Feedback": {
+      "params": 1869802,
+      "n_wreath_heads": 2,
+      "intermediate_feedback": true,
+      "train_sec": 116.9,
+      "val_bpc_stdlib": 3.5487,
+      "val_ppl_stdlib": 11.703,
+      "val_ppl_stdlib_snapped_C32": 11.702,
+      "unseen_6op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 17.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_unsnapped": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 7.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "unseen_14op_snapped_C32": {
+        "whole_final_exact_pct": 0.0,
+        "swaps_abc_exact_pct": 0.0,
+        "clock_t_exact_pct": 7.5,
+        "probe_whole_exact_pct": 0.0,
+        "exact_count": "0/40"
+      },
+      "wreath_gates_learned": {
+        "lin1_swap_gate": [
+          0.031,
+          0.0311
+        ],
+        "lin1_clk_gate": [
+          -0.0005,
+          0.0144
+        ],
+        "lin2_swap_gate": [
+          0.0311,
+          0.03
+        ],
+        "lin2_clk_gate": [
+          0.0002,
+          -0.0026
+        ]
+      }
+    }
+  }
+}

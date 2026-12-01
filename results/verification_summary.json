@@ -1,0 +1,2015 @@
+{
+  "schema_version": "wreath_v12_verification_summary_1",
+  "generated_utc": "2026-11-30T18:55:00Z",
+  "all_passed": true,
+  "overall_status": "passed",
+  "status": "passed",
+  "checks": {
+    "smoke": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 11,
+      "suite": "tests/test_smoke_and_gradients.py",
+      "public_exports": 60,
+      "precisions_verified": [
+        "fp32",
+        "bf16",
+        "fp8_sim"
+      ]
+    },
+    "gradient_flow": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 11,
+      "suite": "tests/test_smoke_and_gradients.py",
+      "exp11_active_tensors": "61/76 (15 config-gated unused in lin2)",
+      "exp12_active_tensors": "68/83 (15 config-gated unused in lin2)",
+      "exp10_active_tensors": "deltanet 52/52, exp9d_baseline 66/66, B3 62/66, B6 62/64",
+      "weight_tying_verified": true
+    },
+    "greedy_eval": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 8,
+      "suite": "tests/test_greedy_and_no_leakage.py",
+      "zero_gold_intermediates_enforced": true,
+      "batched_unbatched_parity": true,
+      "live_val_total_bytes": 187376,
+      "tokenizer_roundtrip_pct": 100.0
+    },
+    "same_checkpoint_ablation": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 6,
+      "suite": "tests/test_checkpoints_and_ablations.py",
+      "exp11_checkpoints_tested": [
+        "exp11_reflection_crt_fp32_seed42.pt",
+        "exp11_reflection_crt_bf16_seed42.pt",
+        "exp11_reflection_crt_fp8_sim_seed42.pt"
+      ],
+      "exp12_checkpoint_tested": "exp12_unified_wreath_mixed_superbpe_op_atomic_seed42.pt",
+      "min_tracker_gap_pp": 50.0
+    },
+    "zero_leakage": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 8,
+      "suite": "tests/test_greedy_and_no_leakage.py",
+      "zero_leakage_verified": true,
+      "n_train_files": 20,
+      "n_val_files": 4,
+      "train_bytes": 568082,
+      "val_bytes": 187376
+    },
+    "privacy_and_local_git": {
+      "status": "passed",
+      "passed": true,
+      "failed": 0,
+      "total": 4,
+      "suite": "tests/test_privacy_and_artifacts.py",
+      "home_paths_found": 0,
+      "personal_emails_found": 0,
+      "phones_found": 0,
+      "personal_ids_or_locations_found": 0,
+      "ipv4_literals_found": 0,
+      "tracked_checkpoints_or_weights": 0,
+      "git_user": "Manageriii",
+      "git_remotes": [
+        "origin"
+      ]
+    }
+  },
+  "reproduction_commands": [
+    "python3 exp10_decay_root_cause_ablations.py",
+    "python3 exp11_long_horizon_breakthroughs.py --steps 1800 --baseline-steps 800 --n-eval 80 --snap-chunk 8 --fp8-from-bf16-qat",
+    "python3 exp12_unified_bpe_stdlib.py --steps 1800 --pure-stdlib-steps 400 --n-eval 80 --vocab-size 2048 --seq-len 160 --train-seq-len 128 --snap-chunk 8 --attn-window 16 --std-alpha-max 0.5 --phase1-frac 0.5 --stdlib-every-p2 2 --deltanet-stdlib-every 3 --stdlib-weight 1.0",
+    "python3 scripts/build_verification_summary.py",
+    "python3 -m pytest tests/ --ignore=tests/e2e -v",
+    "python3 -m pytest tests/e2e -v"
+  ],
+  "pytest_run": {
+    "command": "python3 -m pytest tests/ --ignore=tests/e2e -v",
+    "exit_code": 0,
+    "passed_count": 33,
+    "failed_count": 0,
+    "total_count": 33,
+    "zero_skips_verified": true,
+    "duration_sec": 117.32,
+    "suite_breakdown": {
+      "tests/test_checkpoints_and_ablations.py": {
+        "passed": 6,
+        "failed": 0,
+        "total": 6
+      },
+      "tests/test_greedy_and_no_leakage.py": {
+        "passed": 8,
+        "failed": 0,
+        "total": 8
+      },
+      "tests/test_privacy_and_artifacts.py": {
+        "passed": 4,
+        "failed": 0,
+        "total": 4
+      },
+      "tests/test_smoke_and_gradients.py": {
+        "passed": 11,
+        "failed": 0,
+        "total": 11
+      },
+      "tests/test_tier5_adversarial.py": {
+        "passed": 4,
+        "failed": 0,
+        "total": 4
+      }
+    }
+  },
+  "checkpoint_inventory": {
+    "exp11_pt_files": 25,
+    "exp11_sidecar_jsons": 25,
+    "exp11_total_files": 50,
+    "exp12_pt_files": 45,
+    "exp12_sidecar_jsons": 45,
+    "exp12_total_files": 90,
+    "total_checkpoint_files": 140,
+    "tokenizer_modes_saved": [
+      "byte",
+      "bpe",
+      "superbpe",
+      "superbpe_op_atomic"
+    ],
+    "tokenizer_count": 4
+  },
+  "stdlib_corpus": {
+    "zero_leakage_verified": true,
+    "n_train_files": 20,
+    "n_val_files": 4,
+    "train_bytes": 568082,
+    "val_bytes": 187376
+  },
+  "local_git_status": {
+    "user_name": "Manageriii",
+    "user_email": "333952706+Manageriii@users.noreply.github.com",
+    "remotes": [
+      "origin"
+    ],
+    "tracked_checkpoints_or_weights": 0,
+    "v12_tags_count": 0,
+    "gitignore_protects_weights": true
+  },
+  "experiments": {
+    "exp10": {
+      "source_file": "results/exp10_decay_root_cause_ablations.json",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "eval_samples": 80,
+      "eval_mode": "greedy",
+      "variants_count": 18,
+      "summary_table": {
+        "A1_deltanet_inter": {
+          "defect_axis": "baseline_deltanet",
+          "is_baseline": true,
+          "eval_mode_key": "tracker_enabled_unsnapped",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 20.833333333333332,
+            "std": 3.1457643480294792,
+            "min": 17.5,
+            "max": 23.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 5.416666666666667,
+            "std": 0.7216878364870322,
+            "min": 5.0,
+            "max": 6.25,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 0.7216878364870322,
+            "min": 1.25,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "A2_exp9d_baseline": {
+          "defect_axis": "baseline_exp9d",
+          "is_baseline": true,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 29.583333333333332,
+            "std": 20.32291399709533,
+            "min": 13.75,
+            "max": 52.5,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 6.666666666666667,
+            "std": 5.204164998665332,
+            "min": 2.5,
+            "max": 12.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.9166666666666665,
+            "std": 4.018187817080398,
+            "min": 0.0,
+            "max": 7.5,
+            "n": 3
+          }
+        },
+        "B3_add_hb_clk_alpha": {
+          "defect_axis": "additive_hb_clk_alpha",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 23.75,
+            "std": 11.92424001771182,
+            "min": 16.25,
+            "max": 37.5,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 6.25,
+            "std": 0.0,
+            "min": 6.25,
+            "max": 6.25,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.25,
+            "std": 1.25,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "B6_reflection_crt_full": {
+          "defect_axis": "full_v12_reflection_crt",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 27.916666666666668,
+            "std": 9.042722672587795,
+            "min": 17.5,
+            "max": 33.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 5.833333333333333,
+            "std": 3.8188130791298667,
+            "min": 2.5,
+            "max": 10.0,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 4.166666666666667,
+            "std": 0.7216878364870322,
+            "min": 3.75,
+            "max": 5.0,
+            "n": 3
+          }
+        },
+        "C1_loo_hb_capped_1refl": {
+          "defect_axis": "defect1_hb",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 21.666666666666668,
+            "std": 5.0518148554092255,
+            "min": 18.75,
+            "max": 27.5,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 4.166666666666667,
+            "std": 3.8188130791298667,
+            "min": 0.0,
+            "max": 7.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.6666666666666667,
+            "std": 1.4433756729740643,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "C2_loo_clk_capped_64deg": {
+          "defect_axis": "defect2_clk",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 18.333333333333332,
+            "std": 5.636562191028617,
+            "min": 12.5,
+            "max": 23.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 4.166666666666667,
+            "std": 2.602082499332666,
+            "min": 1.25,
+            "max": 6.25,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 0.8333333333333334,
+            "std": 1.4433756729740643,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "C3_loo_no_alpha_deadzone": {
+          "defect_axis": "defect3a_alpha_decay",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 16.666666666666668,
+            "std": 6.166103577895309,
+            "min": 12.5,
+            "max": 23.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 1.4433756729740643,
+            "min": 1.25,
+            "max": 3.75,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.6666666666666667,
+            "std": 1.9094065395649333,
+            "min": 0.0,
+            "max": 3.75,
+            "n": 3
+          }
+        },
+        "C3b_alpha_hard_one": {
+          "defect_axis": "defect3b_alpha_hard_one",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 20.833333333333332,
+            "std": 4.732423621500228,
+            "min": 17.5,
+            "max": 26.25,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 1.25,
+            "std": 1.25,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 0.7216878364870322,
+            "min": 1.25,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "C4_loo_conv_smear_tok_snap": {
+          "defect_axis": "defect4_conv_snap",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 21.25,
+            "std": 6.49519052838329,
+            "min": 13.75,
+            "max": 25.0,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 3.3333333333333335,
+            "std": 1.4433756729740643,
+            "min": 2.5,
+            "max": 5.0,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.25,
+            "std": 2.165063509461097,
+            "min": 0.0,
+            "max": 3.75,
+            "n": 3
+          }
+        },
+        "C5_loo_dual_layer_wreath": {
+          "defect_axis": "defect5_dual_layer",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 15.833333333333334,
+            "std": 5.636562191028617,
+            "min": 10.0,
+            "max": 21.25,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 3.3333333333333335,
+            "std": 1.9094065395649333,
+            "min": 1.25,
+            "max": 5.0,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 0.8333333333333334,
+            "std": 1.4433756729740643,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "C6_loo_weak_reg_no_valley": {
+          "defect_axis": "defect6b_weak_reg_valley",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 26.25,
+            "std": 11.110243021644486,
+            "min": 13.75,
+            "max": 35.0,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 5.416666666666667,
+            "std": 2.602082499332666,
+            "min": 2.5,
+            "max": 7.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 2.602082499332666,
+            "min": 0.0,
+            "max": 5.0,
+            "n": 3
+          }
+        },
+        "C7_loo_crt_m12_single_dial": {
+          "defect_axis": "defect6a_crt_single_dial",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 11.25,
+            "std": 1.25,
+            "min": 10.0,
+            "max": 12.5,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 0.7216878364870322,
+            "min": 1.25,
+            "max": 2.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.5,
+            "std": 1.25,
+            "min": 1.25,
+            "max": 3.75,
+            "n": 3
+          }
+        },
+        "C8_loo_entangled_s_matrix": {
+          "defect_axis": "defect7a_entangled_s",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 23.333333333333332,
+            "std": 8.868248605746984,
+            "min": 13.75,
+            "max": 31.25,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 6.25,
+            "std": 1.25,
+            "min": 5.0,
+            "max": 7.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 0.8333333333333334,
+            "std": 1.4433756729740643,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "D1_attn3_nope": {
+          "defect_axis": "defect7b_attn3_nope",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 23.333333333333332,
+            "std": 9.042722672587795,
+            "min": 17.5,
+            "max": 33.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 3.75,
+            "std": 1.25,
+            "min": 2.5,
+            "max": 5.0,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.6666666666666667,
+            "std": 1.9094065395649333,
+            "min": 0.0,
+            "max": 3.75,
+            "n": 3
+          }
+        },
+        "D2_attn3_alibi": {
+          "defect_axis": "defect7b_attn3_alibi",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 18.333333333333332,
+            "std": 8.322910148099242,
+            "min": 11.25,
+            "max": 27.5,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 2.9166666666666665,
+            "std": 0.7216878364870322,
+            "min": 2.5,
+            "max": 3.75,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.6666666666666667,
+            "std": 0.7216878364870322,
+            "min": 1.25,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "D3_attn3_rope_scaled2": {
+          "defect_axis": "defect7b_attn3_rope_scaled",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 24.583333333333332,
+            "std": 4.389855730355308,
+            "min": 20.0,
+            "max": 28.75,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 2.602082499332666,
+            "min": 0.0,
+            "max": 5.0,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 1.25,
+            "std": 1.25,
+            "min": 0.0,
+            "max": 2.5,
+            "n": 3
+          }
+        },
+        "D4_probe_per_item": {
+          "defect_axis": "defect7c_probe_per_item",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 21.666666666666668,
+            "std": 5.907269532815761,
+            "min": 15.0,
+            "max": 26.25,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 5.0,
+            "std": 3.307189138830738,
+            "min": 1.25,
+            "max": 7.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.0833333333333335,
+            "std": 1.9094065395649333,
+            "min": 0.0,
+            "max": 3.75,
+            "n": 3
+          }
+        },
+        "D5_probe_final_weighted": {
+          "defect_axis": "defect7c_probe_final_weighted",
+          "is_baseline": false,
+          "eval_mode_key": "tracker_enabled_snapped_C8",
+          "n_seeds": 3,
+          "unseen_6op_whole": {
+            "mean": 22.916666666666668,
+            "std": 12.332207155790618,
+            "min": 8.75,
+            "max": 31.25,
+            "n": 3
+          },
+          "unseen_14op_whole": {
+            "mean": 4.583333333333333,
+            "std": 4.018187817080398,
+            "min": 0.0,
+            "max": 7.5,
+            "n": 3
+          },
+          "unseen_32op_whole": {
+            "mean": 2.9166666666666665,
+            "std": 2.8867513459481287,
+            "min": 1.25,
+            "max": 6.25,
+            "n": 3
+          }
+        }
+      }
+    },
+    "exp11": {
+      "source_file": "results/exp11_long_horizon_breakthroughs.json",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "eval_samples": 80,
+      "eval_mode": "greedy",
+      "horizons": [
+        6,
+        14,
+        32,
+        64,
+        128
+      ],
+      "variants_count": 5,
+      "summary_table": {
+        "exp9d_baseline_fp32": {
+          "precision": "fp32",
+          "is_baseline": true,
+          "n_seeds": 5,
+          "snapped": {
+            "6op": {
+              "mean": 52.75,
+              "std": 22.350195748583502,
+              "min": 30.0,
+              "max": 78.75,
+              "n": 5
+            },
+            "14op": {
+              "mean": 10.0,
+              "std": 5.994789404140899,
+              "min": 5.0,
+              "max": 18.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.75,
+              "std": 1.118033988749895,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.0,
+              "std": 1.118033988749895,
+              "min": 1.25,
+              "max": 3.75,
+              "n": 5
+            },
+            "128op": {
+              "mean": 1.25,
+              "std": 1.5309310892394863,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 7.0,
+              "std": 9.039842365882272,
+              "min": 0.0,
+              "max": 17.5,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.75,
+              "std": 3.913118960624632,
+              "min": 0.0,
+              "max": 8.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.75,
+              "std": 1.118033988749895,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "128op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            }
+          }
+        },
+        "reflection_crt_fp32": {
+          "precision": "fp32",
+          "is_baseline": false,
+          "n_seeds": 5,
+          "snapped": {
+            "6op": {
+              "mean": 100.0,
+              "std": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 99.5,
+              "std": 1.118033988749895,
+              "min": 97.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 99.25,
+              "std": 1.6770509831248424,
+              "min": 96.25,
+              "max": 100.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 98.25,
+              "std": 3.2596012026013246,
+              "min": 92.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "128op": {
+              "mean": 87.0,
+              "std": 26.99247580345308,
+              "min": 38.75,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.25,
+              "std": 1.7677669529663689,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.75,
+              "std": 1.118033988749895,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.75,
+              "std": 0.6846531968814576,
+              "min": 1.25,
+              "max": 2.5,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.5,
+              "std": 1.6298006013006623,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "128op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            }
+          }
+        },
+        "reflection_crt_bf16": {
+          "precision": "bf16",
+          "is_baseline": false,
+          "n_seeds": 5,
+          "snapped": {
+            "6op": {
+              "mean": 100.0,
+              "std": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 100.0,
+              "std": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 99.25,
+              "std": 1.118033988749895,
+              "min": 97.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 97.0,
+              "std": 4.889401803901986,
+              "min": 88.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "128op": {
+              "mean": 97.75,
+              "std": 2.23606797749979,
+              "min": 95.0,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.0,
+              "std": 1.6298006013006623,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.75,
+              "std": 1.118033988749895,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.5,
+              "std": 2.70993542358485,
+              "min": 0.0,
+              "max": 6.25,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.0,
+              "std": 1.6298006013006623,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "128op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            }
+          }
+        },
+        "reflection_crt_fp8_sim": {
+          "precision": "fp8_sim",
+          "is_baseline": false,
+          "n_seeds": 5,
+          "snapped": {
+            "6op": {
+              "mean": 98.5,
+              "std": 2.70993542358485,
+              "min": 93.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 99.0,
+              "std": 1.6298006013006623,
+              "min": 96.25,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 98.75,
+              "std": 2.7950849718747373,
+              "min": 93.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 99.0,
+              "std": 2.23606797749979,
+              "min": 95.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "128op": {
+              "mean": 99.75,
+              "std": 0.5590169943749475,
+              "min": 98.75,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.25,
+              "std": 1.25,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.0,
+              "std": 1.0458250331675945,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.75,
+              "std": 1.6770509831248424,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.0,
+              "std": 1.0458250331675945,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "128op": {
+              "mean": 0.25,
+              "std": 0.5590169943749475,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            }
+          }
+        },
+        "deltanet_baseline_fp32": {
+          "precision": "fp32",
+          "is_baseline": true,
+          "n_seeds": 5,
+          "snapped": {
+            "6op": {
+              "mean": 99.0,
+              "std": 1.0458250331675945,
+              "min": 97.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 47.75,
+              "std": 23.57501325556361,
+              "min": 23.75,
+              "max": 78.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 5.0,
+              "std": 2.6516504294495533,
+              "min": 1.25,
+              "max": 7.5,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.75,
+              "std": 1.8957188610128877,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "128op": {
+              "mean": 1.75,
+              "std": 1.4252192813739224,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 99.0,
+              "std": 1.0458250331675945,
+              "min": 97.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 47.75,
+              "std": 23.57501325556361,
+              "min": 23.75,
+              "max": 78.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 5.0,
+              "std": 2.6516504294495533,
+              "min": 1.25,
+              "max": 7.5,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.75,
+              "std": 1.8957188610128877,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "128op": {
+              "mean": 1.75,
+              "std": 1.4252192813739224,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          }
+        }
+      }
+    },
+    "exp12": {
+      "source_file": "results/exp12_unified_bpe_stdlib.json",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        999
+      ],
+      "eval_samples": 80,
+      "eval_mode": "greedy",
+      "horizons": [
+        6,
+        14,
+        32,
+        64
+      ],
+      "val_bytes_authoritative": 187376,
+      "historical_pre_bos_note": "results/exp12_unified_bpe_stdlib.json logged stdlib_ppl.total_bytes=187375.0 prior to BOS prepending in eval_text_ppl; live post-BOS evaluation scores all 187376 UTF-8 bytes of VAL_MODULES.",
+      "tokenizer_roundtrip_pct": 100.0,
+      "variants_count": 9,
+      "summary_table": {
+        "deltanet_pure_stdlib_superbpe": {
+          "model_family": "deltanet",
+          "tokenizer_mode": "superbpe",
+          "data_mix": "pure_stdlib",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 8.032933618208228,
+            "std": 0.06152318374373577,
+            "min": 7.980544353680021,
+            "max": 8.12101625260422,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 3.0058931942521574,
+            "std": 0.01102733955117963,
+            "min": 2.996487156168187,
+            "max": 3.0216602755450643,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 371.2834679141416,
+            "std": 8.104550512616939,
+            "min": 364.40354435103836,
+            "max": 382.91478205354593,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.8397896395986786,
+            "std": 0.0,
+            "min": 2.8397896395986786,
+            "max": 2.8397896395986786,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            }
+          }
+        },
+        "deltanet_mixed_superbpe": {
+          "model_family": "deltanet",
+          "tokenizer_mode": "superbpe",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 7.677474794270194,
+            "std": 0.1011099236462298,
+            "min": 7.592959551973661,
+            "max": 7.832295028876298,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 2.940532352141141,
+            "std": 0.018918589373325887,
+            "min": 2.924662322890886,
+            "max": 2.9694351097679816,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 326.581674629425,
+            "std": 12.308866732680462,
+            "min": 316.3605207053573,
+            "max": 345.50698332597364,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.8397896395986786,
+            "std": 0.0,
+            "min": 2.8397896395986786,
+            "max": 2.8397896395986786,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 99.75,
+              "std": 0.5590169943749475,
+              "min": 98.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 61.75,
+              "std": 7.7358742233829005,
+              "min": 51.25,
+              "max": 71.25,
+              "n": 5
+            },
+            "32op": {
+              "mean": 3.75,
+              "std": 1.5309310892394863,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.0,
+              "std": 1.6770509831248424,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 99.75,
+              "std": 0.5590169943749475,
+              "min": 98.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 61.75,
+              "std": 7.7358742233829005,
+              "min": 51.25,
+              "max": 71.25,
+              "n": 5
+            },
+            "32op": {
+              "mean": 3.75,
+              "std": 1.5309310892394863,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.0,
+              "std": 1.6770509831248424,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          }
+        },
+        "deltanet_mixed_superbpe_op_atomic": {
+          "model_family": "deltanet",
+          "tokenizer_mode": "superbpe_op_atomic",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 7.792267156550667,
+            "std": 0.11982029024140667,
+            "min": 7.640521436851351,
+            "max": 7.922572410525682,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 2.961906513037172,
+            "std": 0.022205952832805152,
+            "min": 2.9336711001313183,
+            "max": 2.9859689405751846,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 253.15762139175135,
+            "std": 10.472422087976815,
+            "min": 239.98510356878379,
+            "max": 264.61548232542356,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.6951900117948275,
+            "std": 0.0,
+            "min": 2.6951900117948275,
+            "max": 2.6951900117948275,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 100.0,
+              "std": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 74.5,
+              "std": 7.426725388756474,
+              "min": 66.25,
+              "max": 83.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 3.25,
+              "std": 1.8957188610128877,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.25,
+              "std": 1.6298006013006623,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 100.0,
+              "std": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 74.5,
+              "std": 7.426725388756474,
+              "min": 66.25,
+              "max": 83.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 3.25,
+              "std": 1.8957188610128877,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.25,
+              "std": 1.6298006013006623,
+              "min": 1.25,
+              "max": 5.0,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_pure_stdlib_superbpe_op_atomic": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "superbpe_op_atomic",
+          "data_mix": "pure_stdlib",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 7.311124638683893,
+            "std": 0.04796719736028132,
+            "min": 7.2430489987623305,
+            "max": 7.357515687349271,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 2.870068459515889,
+            "std": 0.009478759034698879,
+            "min": 2.856597135073754,
+            "max": 2.879218713215534,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 213.1256367611194,
+            "std": 3.7594728148701106,
+            "min": 207.80291273850406,
+            "max": 216.77303813248068,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.6951900117948275,
+            "std": 0.0,
+            "min": 2.6951900117948275,
+            "max": 2.6951900117948275,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_pure_state_superbpe_op_atomic": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "superbpe_op_atomic",
+          "data_mix": "pure_state",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 918.4504639497025,
+            "std": 763.453403067522,
+            "min": 69.8522008149646,
+            "max": 1898.4556798907788,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 9.152268746979216,
+            "std": 1.8917247928258498,
+            "min": 6.126233665852326,
+            "max": 10.890610603793894,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 223031697.81600872,
+            "std": 302250510.1219963,
+            "min": 93414.81734201398,
+            "max": 685349629.1420181,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.6951900117948275,
+            "std": 0.0,
+            "min": 2.6951900117948275,
+            "max": 2.6951900117948275,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 87.25,
+              "std": 19.352809873504157,
+              "min": 53.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 83.25,
+              "std": 28.59468919222589,
+              "min": 32.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 75.25,
+              "std": 37.660075013201975,
+              "min": 8.75,
+              "max": 98.75,
+              "n": 5
+            },
+            "64op": {
+              "mean": 69.5,
+              "std": 35.91004385962234,
+              "min": 8.75,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.25,
+              "std": 1.5309310892394863,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.25,
+              "std": 1.25,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.25,
+              "std": 1.25,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "64op": {
+              "mean": 2.75,
+              "std": 2.23606797749979,
+              "min": 0.0,
+              "max": 5.0,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_mixed_superbpe_op_atomic": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "superbpe_op_atomic",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 7.868142116421765,
+            "std": 0.23415800369651626,
+            "min": 7.691961751363497,
+            "max": 8.275982630732264,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 2.9755232277446986,
+            "std": 0.04221968842075016,
+            "min": 2.9433515888276545,
+            "max": 3.0489306173363078,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 260.1679539882542,
+            "std": 21.457749054658585,
+            "min": 244.3646525214324,
+            "max": 297.6446899794187,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.6951900117948275,
+            "std": 0.0,
+            "min": 2.6951900117948275,
+            "max": 2.6951900117948275,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 98.25,
+              "std": 2.091650066335189,
+              "min": 95.0,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 97.0,
+              "std": 3.2596012026013246,
+              "min": 92.5,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 91.5,
+              "std": 10.731088015667376,
+              "min": 73.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 80.75,
+              "std": 31.64253466459348,
+              "min": 25.0,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.0,
+              "std": 1.0458250331675945,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.25,
+              "std": 0.8838834764831844,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_mixed_superbpe": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "superbpe",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 7.510269906842422,
+            "std": 0.07705598039128687,
+            "min": 7.450965361833243,
+            "max": 7.629521749807981,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 2.908804300763577,
+            "std": 0.014748656839771116,
+            "min": 2.8974273561121993,
+            "max": 2.9315926257616476,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 306.7420205740134,
+            "std": 8.99633428629124,
+            "min": 299.8473032439454,
+            "max": 320.7057402182116,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.8397896395986786,
+            "std": 0.0,
+            "min": 2.8397896395986786,
+            "max": 2.8397896395986786,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 78.5,
+              "std": 29.651623058443192,
+              "min": 41.25,
+              "max": 100.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 74.25,
+              "std": 35.2845575287547,
+              "min": 33.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "32op": {
+              "mean": 69.5,
+              "std": 41.1988319009168,
+              "min": 23.75,
+              "max": 100.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 65.5,
+              "std": 47.53781389588713,
+              "min": 6.25,
+              "max": 100.0,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.75,
+              "std": 1.4252192813739224,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.5,
+              "std": 1.0458250331675945,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.25,
+              "std": 1.5309310892394863,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.5,
+              "std": 2.053959590644373,
+              "min": 0.0,
+              "max": 5.0,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_mixed_byte": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "byte",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 13.062650872502392,
+            "std": 0.679500802206432,
+            "min": 12.364997172587987,
+            "max": 14.176437614527666,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 3.705853824085269,
+            "std": 0.07362046735742217,
+            "min": 3.6281900047248974,
+            "max": 3.8254231393446987,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 13.062650872502392,
+            "std": 0.679500802206432,
+            "min": 12.364997172587987,
+            "max": 14.176437614527666,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 7.0,
+              "std": 2.8777161083053344,
+              "min": 2.5,
+              "max": 10.0,
+              "n": 5
+            },
+            "14op": {
+              "mean": 8.75,
+              "std": 4.238956239453293,
+              "min": 2.5,
+              "max": 13.75,
+              "n": 5
+            },
+            "32op": {
+              "mean": 9.75,
+              "std": 4.454632420301365,
+              "min": 2.5,
+              "max": 13.75,
+              "n": 5
+            },
+            "64op": {
+              "mean": 4.75,
+              "std": 3.5794552658190883,
+              "min": 0.0,
+              "max": 8.75,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 1.0,
+              "std": 1.0458250331675945,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "14op": {
+              "mean": 0.75,
+              "std": 1.118033988749895,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            },
+            "64op": {
+              "mean": 0.25,
+              "std": 0.5590169943749475,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            }
+          }
+        },
+        "unified_wreath_mixed_bpe": {
+          "model_family": "reflection_crt",
+          "tokenizer_mode": "bpe",
+          "data_mix": "mixed",
+          "n_seeds": 5,
+          "byte_normalized_ppl": {
+            "mean": 8.294236561490703,
+            "std": 0.4235498436853377,
+            "min": 8.028197057422041,
+            "max": 9.04081453935347,
+            "n": 5
+          },
+          "bpb": {
+            "mean": 3.05066369782893,
+            "std": 0.07147804151462074,
+            "min": 3.005076029041889,
+            "max": 3.17645275924965,
+            "n": 5
+          },
+          "token_ppl": {
+            "mean": 378.712565608029,
+            "std": 57.12129433730896,
+            "min": 343.7874974714011,
+            "max": 479.65875513269845,
+            "n": 5
+          },
+          "bytes_per_token": {
+            "mean": 2.8037138453711603,
+            "std": 0.0,
+            "min": 2.8037138453711603,
+            "max": 2.8037138453711603,
+            "n": 5
+          },
+          "historical_pre_bos_total_bytes": {
+            "mean": 187375.0,
+            "std": 0.0,
+            "min": 187375.0,
+            "max": 187375.0,
+            "n": 5
+          },
+          "snapped": {
+            "6op": {
+              "mean": 4.75,
+              "std": 2.053959590644373,
+              "min": 2.5,
+              "max": 7.5,
+              "n": 5
+            },
+            "14op": {
+              "mean": 8.5,
+              "std": 5.18411033833193,
+              "min": 5.0,
+              "max": 17.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 6.25,
+              "std": 3.8527587518556103,
+              "min": 2.5,
+              "max": 11.25,
+              "n": 5
+            },
+            "64op": {
+              "mean": 5.25,
+              "std": 3.7914377220257753,
+              "min": 1.25,
+              "max": 11.25,
+              "n": 5
+            }
+          },
+          "disabled": {
+            "6op": {
+              "mean": 0.5,
+              "std": 0.6846531968814576,
+              "min": 0.0,
+              "max": 1.25,
+              "n": 5
+            },
+            "14op": {
+              "mean": 1.25,
+              "std": 1.25,
+              "min": 0.0,
+              "max": 2.5,
+              "n": 5
+            },
+            "32op": {
+              "mean": 1.75,
+              "std": 2.091650066335189,
+              "min": 0.0,
+              "max": 5.0,
+              "n": 5
+            },
+            "64op": {
+              "mean": 1.25,
+              "std": 1.5309310892394863,
+              "min": 0.0,
+              "max": 3.75,
+              "n": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}
